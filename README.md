@@ -8,6 +8,8 @@ claude code'da yazı kutusunun yanında duran küçük bir arkadaş var, adı bu
 
 ## nasıl açılır
 
+pro, max ya da ultra paketin olması lazım, ücretsiz pakette yok. telefondaki claude uygulamasını resmî sayfa saymıyor, bilgisayardan aç.
+
 **1. code sekmesine geç.** bilgisayardaki claude uygulamasında code sekmesini aç, yeni bir oturum başlat. uygulama yoksa tarayıcıda [claude.ai/code](https://claude.ai/code) da olur. normal sohbet ekranında çalışmıyor.
 
 **2. `/buddy` yaz, enter'a bas.**
@@ -20,12 +22,11 @@ claude code'da yazı kutusunun yanında duran küçük bir arkadaş var, adı bu
 
 **4. sana ne çıktı?** videonun altına yaz, adını da yaz.
 
-pro, max ya da ultra paketin olması lazım, ücretsiz pakette yok. telefondaki claude uygulamasını resmî sayfa saymıyor, bilgisayardan aç.
-
 ## terminalde açacaksan
 
 1. `claude --version` yaz, sürümüne bak. en az 2.1.347 lazım. eskiyse güncelle:
    - normal kurduysan: `claude update`
+   - npm ile kurduysan: `npm install -g @anthropic-ai/claude-code@latest`
    - homebrew ile kurduysan: `brew upgrade claude-code` (sürüm yine eski kalırsa bu kanal geriden geliyordur, `claude-code@latest` paketini kur)
    - winget ile kurduysan: `winget upgrade Anthropic.ClaudeCode`
 2. claude code'u aç, `/tui fullscreen` yaz. buddy yalnız tam ekran görünümünde çıkıyor.
