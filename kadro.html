@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26 buddy, tek ekranda</title>
+<style>
+body{margin:0;background:#101216;color:#e9e7e1;font:16px/1.5 system-ui,sans-serif;text-align:center}
+main{max-width:1060px;margin:auto;padding:28px 14px 40px}
+h1{margin:0;font-size:34px}
+p{color:#a3a6af;margin:6px 0}
+#kadro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:24px 0}
+button{position:relative;height:152px;padding:12px 4px;border:1px solid transparent;border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+button:hover,button:focus-visible{border-color:#ffbe5c;background:#ffbe5c14;outline:0}
+pre{margin:auto;text-align:left;font:15px/1.05 ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
+.ruckus{color:#6fb1ff;border-color:#6fb1ff66}
+i{position:absolute;left:50%;top:26px;color:#ffbe5c;font:15px ui-monospace,Menlo,Consolas,monospace;pointer-events:none;animation:uc .9s ease-out forwards}
+@keyframes uc{to{transform:translate(var(--x),-40px);opacity:0}}
+</style>
+<main>
+<h1>26 buddy, tek ekranda</h1>
+<p>üstüne tıkla, sev.</p>
+<div id="kadro"></div>
+<p>ruckus batuhan'ın gerçek buddy'si. öbür 25 çizim bizim, uygulamadakilerle birebir aynı değil.</p>
+</main>
+<script>
+const R = String.raw;
+const B=[
+['kutup tavşanı',[R` (\ /)`,R` ( E.E)`,R`o(")(")`],[R` (\ /|`,R` ( E.E)`,R`o(")(")`]],
+['kanada geyiği',[R`\|/_ _\|/`,R`  ( E E )`,R`  (  oo )`,R`   || ||`],[R`\|/_ _\|/`,R`  ( E E )`,R`  ( oo  )`,R`   || ||`]],
+['penguen',[R`  .--.`,R` ( E>E)`,R`/(    )\ `,R`  ^^ ^^`],[R`  .--.`,R` ( E>E)`,R`-(    )-`,R`  ^^ ^^`]],
+['kutup tilkisi',[R`/\___/\ `,R`\ E E /  _`,R` \_v_/__/ )`,R`  "" ""--´`],[R`/\___/\  _`,R`\ E E / / )`,R` \_v_/_/ /`,R`  "" ""-´`]],
+['kar baykuşu',[R` ,___, `,R` (E,E) `,R`/)   (\ `,R` -"-"- `],[R` ,___, `,R` (E,E) `,R`<)   (> `,R` -"-"- `]],
+['kakım',[R` n.n`,R`(E.E)____`,R` \  ____ )~`,R`  ""    ""`],[R` n.n`,R`(E.E)____`,R` \  ____ )-`,R`  ""    ""`]],
+['yavru fok',[R`   .---.`,R`  ( E E )_`,R`  (= Y =) \_`,R` <_)---(_>~´`],[R`   .---.`,R`  ( E E )_`,R`  (= Y =) \_`,R` <_)---(_>~,`]],
+['vaşak',[R`^\___/^`,R`( E E )`,R`>  w  <`,R` "" ""~`],[R`^\___/^`,R`( E E )`,R`>  w  <`,R` "" ""-`]],
+['kızılgerdan',[R`   __`,R`  (E )>`,R` //#) `,R`==" "`],[R`   __`,R`  (E )<`,R` //#) `,R`==" "`]],
+['kutup ayısı',[R` n_____n`,R`(  E E  )`,R`(  (_)  )`,R` ""   ""`],[R` n_____n`,R`(  E E  )`,R`(  (o)  )`,R` ""   ""`]],
+['mamut',[R` .-~~~~-.`,R`( E  E   )`,R`(\_||_/  )`,R`  \||  ||`],[R` .-~~~~-.`,R`( E  E   )`,R`(\_||_/  )`,R`  //|  ||`]],
+['husky',[R`/|___|\ `,R`| E E | `,R` \ Y /_/`,R` || || `],[R`/|___|\ `,R`| E E | `,R` \ Y /_~`,R` || || `]],
+['yak',[R`(_.---._)`,R` /E   E\ `,R` |(oo) |`,R` WWWWWWW`],[R`(_.---._)`,R` /E   E\ `,R` |(oo) |`,R` MWMWMWM`]],
+['sincap',[R` ^_^  .-.`,R`(E.E) \  )`,R`(>o<)_/ / `,R` "" ""-´`],[R` ^_^   .-.`,R`(E.E)  ) )`,R`(>o<)_/ / `,R` "" ""-´`]],
+['yeti',[R` .^^^^^.`,R`{ E   E }`,R`{  vvv  }`,R` W}   {W`],[R` .^^^^^.`,R`W E   E W`,R`{  vvv  }`,R`  }   { `]],
+['kar kazı',[R`   __`,R` <(E )`,R`   ) \___`,R`  (_____/`],[R`   __`,R` =(E )`,R`   ) \___`,R`  (_____/`]],
+['su samuru',[R` o---o`,R`( E.E )`,R` (>o<)`,R`  \__/~~`],[R` o---o`,R`( E.E )`,R` (> <)o`,R`  \__/--`]],
+['dağ keçisi',[R` ((   ))`,R`  \E E/`,R`   (")`,R`   WW `],[R` ((   ))`,R`  \E E/`,R`   (_)`,R`   WW `]],
+['kupa',[R`   ~  ~`,R` .------.`,R` | E  E |)`,R` '--uu--'`],[R`  ~  ~`,R` .------.`,R` | E  E |)`,R` '--uu--'`]],
+['çaydanlık',[R`   _o_  ~`,R`  /   \_/`,R` ( E E )`,R`  '---'`],[R`   _o_   ~`,R`  /   \_/`,R` ( E E )`,R`  '---'`]],
+['kar küresi',[R`  .---.`,R` / *  .\ `,R`( .E E* )`,R` /_____\ `],[R`  .---.`,R` /.  * \ `,R`(* E E. )`,R` /_____\ `]],
+['iglo',[R`   .---.`,R` /_|_|_|\ `,R`|_| EE |_|`,R` ""    ""`],[R`   .---.`,R` /_|_|_|\ `,R`|_|EE  |_|`,R` ""    ""`]],
+['kalorifer peteği (ruckus)',[R`@/"""\@`,R`.nnnnn.`,R`||EωE|| E`,R`|||||||  )`,'`o---o´~´'],[R`@/"""\@`,R`.nnnnn.`,R`||EωE|| E`,R`|||||||  )`,'`o---o´~-']],
+['kardan adam',[R`   _=_`,R`  (E>E)`,R`\-( : )-/`,R` (  :  )`],[R`   _=_`,R`  (E>E)`,R`--( : )--`,R` (  :  )`]],
+['kartopu',[R`  .-~-.`,R` ( E E )`,R` ( .u  )`,R`  '-.-'`],[R`  .-~-.`,R` ( E E )`,R` (  u. )`,R`  '-.-'`]],
+['çakıl taşı',[R` `,R`  .----.`,R` ( E  E )_`,R`(_________)`],[R` `,R`  .----.`,R` ( E  E )_`,R`(_________)`]]];
+const RUCKUS = 22, kutu = document.getElementById('kadro');
+const cizimler = B.map(([ad], i) => {
+  const dugme = document.createElement('button'), pre = document.createElement('pre'), isim = document.createElement('span');
+  isim.textContent = ad;
+  if (i === RUCKUS) dugme.className = 'ruckus';
+  dugme.append(pre, isim);
+  dugme.addEventListener('click', () => {
+    for (const s of ['<3', ':D', '^^']) {
+      const k = document.createElement('i');
+      k.textContent = s;
+      k.style.setProperty('--x', Math.random() * 90 - 45 + 'px');
+      k.addEventListener('animationend', () => k.remove());
+      dugme.append(k);
+    }
+  });
+  kutu.append(dugme);
+  return pre;
+});
+function ciz() {
+  const t = performance.now() / 1000;
+  cizimler.forEach((pre, i) => {
+    const kare = B[i][1 + Math.floor(t * 2.2 + i * .4) % 2], goz = (t + i * .77) % 3.1 < .16 ? '-' : i === RUCKUS ? '°' : '•';
+    // ruckus'ta satır sonundaki E göz değil, fişin ucu
+    const yazi = kare.map(s => i === RUCKUS ? s.replace('EωE', goz + 'ω' + goz) : s.replace(/E/g, goz)).join('\n');
+    if (pre.textContent !== yazi) pre.textContent = yazi;
+  });
+}
+ciz();
+setInterval(ciz, 80);
+</script>
+</html>
